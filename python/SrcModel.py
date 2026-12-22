@@ -139,7 +139,7 @@ class SourceModel(object):
             if prior_params is None:
                 continue
             src_name = par.srcName
-            prior_funcname = 'GaussianError'
+            prior_funcname = par.parameter.log_prior().genericName()
             prior_par_dict = dict(funcname=prior_funcname,
                                   pars=prior_params)
             if src_name in ret_dict:

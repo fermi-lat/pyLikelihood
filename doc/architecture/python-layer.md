@@ -191,11 +191,6 @@ priors from the current covariance) and `writePriorsYaml`/
 `readPriorsYaml` all go through the C++ `LogLike` prior API. See
 `src/Likelihood/doc/architecture/`.
 
-`readPriorsYaml` calls `yaml.load(open(filename))` without a `Loader`.
-Since PyYAML 6 (6.0.3 is in the conda environment) that raises
-`TypeError`. The `yaml.load` behaviour was confirmed at runtime;
-`readPriorsYaml` itself was not run.
-
 ### 7. Joint fits
 
 ```python
