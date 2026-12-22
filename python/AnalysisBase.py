@@ -868,13 +868,14 @@ class AnalysisBase(object):
         if filename is None:
             fout = sys.stdout
         else:
-            fout = open(filename, 'w!')
+            fout = open(filename, 'w')
         yaml.dump(prior_dict, fout)
         if filename is not None:
             fout.close()
 
     def readPriorsYaml(self, filename):
-        prior_dict = yaml.load(open(filename))
+        with open(filename) as fin:
+            prior_dict = yaml.safe_load(fin)
         self.model.addPriors(prior_dict)
         self.logLike.syncParams()
 
